@@ -17,15 +17,26 @@ if [[ ! -d "${depot_directory}" ]]; then
 fi
 
 # TODO: Test
-if [[ ! -d "${game_directory}/steamassets/dlc/rulersofthesahara" ]]; then
-  echo "Copying Rulers of the Sahara"
+if [[ ! -d "${game_directory}/steamassets/dlc/greatnegotiators" ]]; then
+  echo "Copying Great Negotiators"
   pushd "${depot_directory}" >/dev/null
-  cp -r DLC/RulersOfTheSahara "${game_directory}/steamassets/dlc/"
-  mv "${game_directory}/steamassets/dlc/RulersOfTheSahara" "${game_directory}/steamassets/dlc/rulersofthesahara"
-  find "${game_directory}/steamassets/dlc/rulersofthesahara" -depth -name '*[A-Z]*'|sed -n 's/\(.*\/\)\(.*\)/mv -n -T "\1\2" "\1\L\2"/p'|sh
-  cp Base/Assets/Civ6_bc83daa5228c0a97.xml "${game_directory}/steamassets/base/assets/civ6_bc83daa5228c0a97.xml"
-  cp Base/Assets/Text/en_US/RulersOfTheSahara_PackageText.xml "${game_directory}/steamassets/base/assets/text/en_us/rulersofthesahara_packagetext.xml"
+  cp -r DLC/GreatNegotiators "${game_directory}/steamassets/dlc/"
+  mv "${game_directory}/steamassets/dlc/GreatNegotiators" "${game_directory}/steamassets/dlc/greatnegotiators"
+  find "${game_directory}/steamassets/dlc/greatnegotiators" -depth -name '*[A-Z]*'|sed -n 's/\(.*\/\)\(.*\)/mv -n -T "\1\2" "\1\L\2"/p'|sh
+  cp Base/Assets/Civ6_bb0f61349c2e040c.xml "${game_directory}/steamassets/base/assets/civ6_bb0f61349c2e040c.xml"
+  cp Base/Assets/Text/en_US/GreatNegotiators_PackageText.xml "${game_directory}/steamassets/base/assets/text/en_us/greatnegotiators_packagetext.xml"
   popd > /dev/null
 fi
+
+# if [[ ! -d "${game_directory}/steamassets/dlc/rulersofthesahara" ]]; then
+#   echo "Copying Rulers of the Sahara"
+#   pushd "${depot_directory}" >/dev/null
+#   cp -r DLC/RulersOfTheSahara "${game_directory}/steamassets/dlc/"
+#   mv "${game_directory}/steamassets/dlc/RulersOfTheSahara" "${game_directory}/steamassets/dlc/rulersofthesahara"
+#   find "${game_directory}/steamassets/dlc/rulersofthesahara" -depth -name '*[A-Z]*'|sed -n 's/\(.*\/\)\(.*\)/mv -n -T "\1\2" "\1\L\2"/p'|sh
+#   cp Base/Assets/Civ6_bc83daa5228c0a97.xml "${game_directory}/steamassets/base/assets/civ6_bc83daa5228c0a97.xml"
+#   cp Base/Assets/Text/en_US/RulersOfTheSahara_PackageText.xml "${game_directory}/steamassets/base/assets/text/en_us/rulersofthesahara_packagetext.xml"
+#   popd > /dev/null
+# fi
 
 # TODO: add other DLC
