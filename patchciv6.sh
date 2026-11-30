@@ -1,0 +1,31 @@
+#!/usr/bin/env bash
+
+# Exit right away if there are any errors (e.g. yq or another tool isn't installed)
+set -e
+
+game_directory="/home/$USER/.steam/steam/steamapps/common/Sid Meier's Civilization VI"
+depot_directory="/home/$USER/.local/share/Steam/steamrt64/steamapps/content/app_289070/depot_289071"
+
+if [[ ! -d "${game_directory}" ]]; then
+  echo "Error: Civ 6 game directory not found; update game_directory in this file and try again"
+  exit 1
+fi
+
+if [[ ! -d "${depot_directory}" ]]; then
+  echo "Error: Civ 6 Windows depot directory not found; update depot_directory in this file and try again"
+  exit 1
+fi
+
+# TODO: Test
+if [[ ! -d "${game_directory}/steamassets/dlc/rulersofthesahara" ]]; then
+  echo "Copying Rulers of the Sahara"
+  pushd "${depot_directory}" >/dev/null
+  cp -r DLC/RulersOfTheSahara "${game_directory}/steamassets/dlc/"
+  mv "${game_directory}/steamassets/dlc/RulersOfTheSahara" "${game_directory}/steamassets/dlc/rulersofthesahara"
+  find "${game_directory}/steamassets/dlc/rulersofthesahara" -depth -name '*[A-Z]*'|sed -n 's/\(.*\/\)\(.*\)/mv -n -T "\1\2" "\1\L\2"/p'|sh
+  cp Base/Assets/Civ6_bc83daa5228c0a97.xml "${game_directory}/steamassets/base/assets/civ6_bc83daa5228c0a97.xml"
+  cp Base/Assets/Text/en_US/RulersOfTheSahara_PackageText.xml "${game_directory}/steamassets/base/assets/text/en_us/rulersofthesahara_packagetext.xml"
+  popd > /dev/null
+fi
+
+# TODO: add other DLC
