@@ -4,6 +4,7 @@
 set -e
 
 game_directory="/home/${USER}/.local/share/Steam/steamapps/common/Sid Meier's Civilization VI"
+win_exe_directory="/home/${USER}/.local/share/Steam/steamrt64/steamapps/content/app_289070/depot_289072/Base/Binaries/Win64Steam"
 
 if [ -z "${2}" ]; then
     echo 'Error: Please provide a BLP file to re-sign and path to re-signed BLP' >&2
@@ -13,10 +14,19 @@ fi
 input_blp_file="${1}"
 output_blp_file="${2}"
 
-# TODO: Replace this with the public key for the DLC
+# Default mod signing public key
 mod_public_key=$(dd if="${game_directory}/Civ6" bs=1 skip=$((0x4377230)) count=270 status=none \
   | openssl rsa -RSAPublicKey_in -inform DER 2>/dev/null)
-# Mod-signing key (matches the key embedded in the SDK cooker)
+
+dlc_public_key="${mod_public_key}"
+if [[ "/${input_blp_file,,}" == */rulersofthesahara/* ]]; then
+  dlc_public_key=$(dd if="${win_exe_directory}/CivilizationVI.exe" bs=1 skip=$((0xf9f4b0)) count=270 status=none \
+    | openssl rsa -RSAPublicKey_in -inform DER 2>/dev/null)
+
+  # TODO: Add other DLC
+fi
+
+# Mod-signing key
 mod_private_key=$(dd if="${game_directory}/Civ6" bs=1 skip=$((0x4377340)) count=1191 status=none \
   | openssl rsa -inform DER 2>/dev/null)
 
@@ -31,14 +41,14 @@ blp_header_2=$(dd if="$input_blp_file" bs=1 skip=$((0x48)) count=$((0x100)) stat
 blp_signature=$(dd if="$input_blp_file" bs=1 skip=$((0x148)) count=$((0x100)) status=none | base64 -w 0)
 blp_package=$(dd if="$input_blp_file" bs=1 skip=$blp_package_data_offset count=$blp_package_data_size oflag=append conv=notrunc status=none  | base64 -w 0)
 
-openssl dgst -sha256 -verify <(printf "%s" "$mod_public_key") \
+openssl dgst -sha256 -verify <(printf "%s" "$dlc_public_key") \
   -signature <(printf "%s" "$blp_signature" | base64 -d) \
   <(printf "%s" "$blp_header_1" "$blp_header_2" "$blp_package" | base64 -d)
 
 
 
 # Decrypt the encrypted section of the file
-decrypted_header_2=$(openssl pkeyutl -verifyrecover -pubin -inkey <(printf "%s" "$mod_public_key") \
+decrypted_header_2=$(openssl pkeyutl -verifyrecover -pubin -inkey <(printf "%s" "$dlc_public_key") \
 	-pkeyopt rsa_padding_mode:pkcs1 \
 	-in <(dd if="$input_blp_file" bs=1 skip=$((0x48)) count=256 status=none) | base64 -w 0)
 # Sanity check that the decrypted content length is what we expect
@@ -71,7 +81,7 @@ openssl dgst -sha256 -verify <(printf "%s" "$mod_public_key") \
 
 # Write to the new BLP
 cp "${input_blp_file}" "${output_blp_file}"
-printf '%s' "$encrypted_header_2" | base64 -d |
+printf '%s' "$new_header_2" | base64 -d |
   dd of="$output_blp_file" bs=1 seek=$((0x48)) conv=notrunc status=none
 printf '%s' "$new_signature" | base64 -d |
   dd of="$output_blp_file" bs=1 seek=$((0x148)) conv=notrunc status=none

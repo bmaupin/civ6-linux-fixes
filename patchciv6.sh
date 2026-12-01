@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 
-# Exit right away if there are any errors (e.g. yq or another tool isn't installed)
+# Exit right away if there are any errors
 set -e
 
 game_directory="/home/$USER/.steam/steam/steamapps/common/Sid Meier's Civilization VI"
@@ -16,7 +16,6 @@ if [[ ! -d "${depot_directory}" ]]; then
   exit 1
 fi
 
-# TODO: Test
 if [[ ! -d "${game_directory}/steamassets/dlc/greatnegotiators" ]]; then
   echo "Copying Great Negotiators"
   pushd "${depot_directory}" >/dev/null
@@ -28,15 +27,23 @@ if [[ ! -d "${game_directory}/steamassets/dlc/greatnegotiators" ]]; then
   popd > /dev/null
 fi
 
-# if [[ ! -d "${game_directory}/steamassets/dlc/rulersofthesahara" ]]; then
-#   echo "Copying Rulers of the Sahara"
-#   pushd "${depot_directory}" >/dev/null
-#   cp -r DLC/RulersOfTheSahara "${game_directory}/steamassets/dlc/"
-#   mv "${game_directory}/steamassets/dlc/RulersOfTheSahara" "${game_directory}/steamassets/dlc/rulersofthesahara"
-#   find "${game_directory}/steamassets/dlc/rulersofthesahara" -depth -name '*[A-Z]*'|sed -n 's/\(.*\/\)\(.*\)/mv -n -T "\1\2" "\1\L\2"/p'|sh
-#   cp Base/Assets/Civ6_bc83daa5228c0a97.xml "${game_directory}/steamassets/base/assets/civ6_bc83daa5228c0a97.xml"
-#   cp Base/Assets/Text/en_US/RulersOfTheSahara_PackageText.xml "${game_directory}/steamassets/base/assets/text/en_us/rulersofthesahara_packagetext.xml"
-#   popd > /dev/null
-# fi
+if [[ ! -d "${game_directory}/steamassets/dlc/rulersofthesahara" ]]; then
+  echo "Copying Rulers of the Sahara"
+  pushd "${depot_directory}" >/dev/null
+  cp -r DLC/RulersOfTheSahara "${game_directory}/steamassets/dlc/"
+  mv "${game_directory}/steamassets/dlc/RulersOfTheSahara" "${game_directory}/steamassets/dlc/rulersofthesahara"
+  cp Base/Assets/Civ6_bc83daa5228c0a97.xml "${game_directory}/steamassets/base/assets/civ6_bc83daa5228c0a97.xml"
+  cp Base/Assets/Text/en_US/RulersOfTheSahara_PackageText.xml "${game_directory}/steamassets/base/assets/text/en_us/rulersofthesahara_packagetext.xml"
+  popd > /dev/null
+
+  find "${depot_directory}/DLC/RulersOfTheSahara" -iname '*.blp' \
+    -exec sh -c '
+      relative=${1#"$2"/}
+      ./scripts/re-sign-blp.sh "$1" "$3/$relative"
+    ' sh {} "${depot_directory}/DLC/RulersOfTheSahara" \
+      "${game_directory}/steamassets/dlc/rulersofthesahara" \;
+
+  find "${game_directory}/steamassets/dlc/rulersofthesahara" -depth -name '*[A-Z]*'|sed -n 's/\(.*\/\)\(.*\)/mv -n -T "\1\2" "\1\L\2"/p'|sh
+fi
 
 # TODO: add other DLC
