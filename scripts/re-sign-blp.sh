@@ -19,11 +19,25 @@ mod_public_key=$(dd if="${game_directory}/Civ6" bs=1 skip=$((0x4377230)) count=2
   | openssl rsa -RSAPublicKey_in -inform DER 2>/dev/null)
 
 dlc_public_key="${mod_public_key}"
-if [[ "/${input_blp_file,,}" == */rulersofthesahara/* ]]; then
-  dlc_public_key=$(dd if="${win_exe_directory}/CivilizationVI.exe" bs=1 skip=$((0xf9f4b0)) count=270 status=none \
+if [[ "/${input_blp_file,,}" == */greatbuilders/* ]]; then
+  dlc_public_key=$(dd if="${win_exe_directory}/CivilizationVI.exe" bs=1 skip=$((0xf9f070)) count=270 status=none \
     | openssl rsa -RSAPublicKey_in -inform DER 2>/dev/null)
 
-  # TODO: Add other DLC
+elif [[ "/${input_blp_file,,}" == */greatwarlords/* ]]; then
+  dlc_public_key=$(dd if="${win_exe_directory}/CivilizationVI.exe" bs=1 skip=$((0xf9f180)) count=270 status=none \
+    | openssl rsa -RSAPublicKey_in -inform DER 2>/dev/null)
+
+elif [[ "/${input_blp_file,,}" == */rulersofchina/* ]]; then
+  dlc_public_key=$(dd if="${win_exe_directory}/CivilizationVI.exe" bs=1 skip=$((0xf9f290)) count=270 status=none \
+    | openssl rsa -RSAPublicKey_in -inform DER 2>/dev/null)
+
+elif [[ "/${input_blp_file,,}" == */rulersofengland/* ]]; then
+  dlc_public_key=$(dd if="${win_exe_directory}/CivilizationVI.exe" bs=1 skip=$((0xf9f3a0)) count=270 status=none \
+    | openssl rsa -RSAPublicKey_in -inform DER 2>/dev/null)
+
+elif [[ "/${input_blp_file,,}" == */rulersofthesahara/* ]]; then
+  dlc_public_key=$(dd if="${win_exe_directory}/CivilizationVI.exe" bs=1 skip=$((0xf9f4b0)) count=270 status=none \
+    | openssl rsa -RSAPublicKey_in -inform DER 2>/dev/null)
 fi
 
 # Mod-signing key
