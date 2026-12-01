@@ -25,6 +25,25 @@ enable_leader_pass_dlc () {
     exit 1
   fi
 
+  if [[ ! -d "${game_directory}/steamassets/dlc/greatbuilders" ]]; then
+    echo "Copying Great Builders"
+    pushd "${depot1_directory}" >/dev/null
+    cp -r DLC/GreatBuilders "${game_directory}/steamassets/dlc/"
+    mv "${game_directory}/steamassets/dlc/GreatBuilders" "${game_directory}/steamassets/dlc/greatbuilders"
+    cp Base/Assets/Civ6_8b5def3d1217ce5c.xml "${game_directory}/steamassets/base/assets/civ6_8b5def3d1217ce5c.xml"
+    cp Base/Assets/Text/en_US/GreatBuilders_PackageText.xml "${game_directory}/steamassets/base/assets/text/en_us/greatbuilders_packagetext.xml"
+    popd > /dev/null
+
+    find "${depot1_directory}/DLC/GreatBuilders" -iname '*.blp' \
+      -exec sh -c '
+        relative=${1#"$2"/}
+        ./scripts/re-sign-blp.sh "$1" "$3/$relative"
+      ' sh {} "${depot1_directory}/DLC/GreatBuilders" \
+        "${game_directory}/steamassets/dlc/greatbuilders" \;
+
+    find "${game_directory}/steamassets/dlc/greatbuilders" -depth -name '*[A-Z]*'|sed -n 's/\(.*\/\)\(.*\)/mv -n -T "\1\2" "\1\L\2"/p'|sh
+  fi
+
   if [[ ! -d "${game_directory}/steamassets/dlc/greatnegotiators" ]]; then
     echo "Copying Great Negotiators"
     pushd "${depot1_directory}" >/dev/null
@@ -34,6 +53,63 @@ enable_leader_pass_dlc () {
     cp Base/Assets/Civ6_bb0f61349c2e040c.xml "${game_directory}/steamassets/base/assets/civ6_bb0f61349c2e040c.xml"
     cp Base/Assets/Text/en_US/GreatNegotiators_PackageText.xml "${game_directory}/steamassets/base/assets/text/en_us/greatnegotiators_packagetext.xml"
     popd > /dev/null
+  fi
+
+  if [[ ! -d "${game_directory}/steamassets/dlc/greatwarlords" ]]; then
+    echo "Copying Great Commanders"
+    pushd "${depot1_directory}" >/dev/null
+    cp -r DLC/GreatWarlords "${game_directory}/steamassets/dlc/"
+    mv "${game_directory}/steamassets/dlc/GreatWarlords" "${game_directory}/steamassets/dlc/greatwarlords"
+    cp Base/Assets/Civ6_8859b6bdb6d3ca0f.xml "${game_directory}/steamassets/base/assets/civ6_8859b6bdb6d3ca0f.xml"
+    cp Base/Assets/Text/en_US/GreatWarlords_PackageText.xml "${game_directory}/steamassets/base/assets/text/en_us/greatwarlords_packagetext.xml"
+    popd > /dev/null
+
+    find "${depot1_directory}/DLC/GreatWarlords" -iname '*.blp' \
+      -exec sh -c '
+        relative=${1#"$2"/}
+        ./scripts/re-sign-blp.sh "$1" "$3/$relative"
+      ' sh {} "${depot1_directory}/DLC/GreatWarlords" \
+        "${game_directory}/steamassets/dlc/greatwarlords" \;
+
+    find "${game_directory}/steamassets/dlc/greatwarlords" -depth -name '*[A-Z]*'|sed -n 's/\(.*\/\)\(.*\)/mv -n -T "\1\2" "\1\L\2"/p'|sh
+  fi
+
+  if [[ ! -d "${game_directory}/steamassets/dlc/rulersofchina" ]]; then
+    echo "Copying Rulers of China"
+    pushd "${depot1_directory}" >/dev/null
+    cp -r DLC/RulersOfChina "${game_directory}/steamassets/dlc/"
+    mv "${game_directory}/steamassets/dlc/RulersOfChina" "${game_directory}/steamassets/dlc/rulersofchina"
+    cp Base/Assets/Civ6_a7357e9c33d86cee.xml "${game_directory}/steamassets/base/assets/civ6_a7357e9c33d86cee.xml"
+    cp Base/Assets/Text/en_US/RulersOfChina_PackageText.xml "${game_directory}/steamassets/base/assets/text/en_us/rulersofchina_packagetext.xml"
+    popd > /dev/null
+
+    find "${depot1_directory}/DLC/RulersOfChina" -iname '*.blp' \
+      -exec sh -c '
+        relative=${1#"$2"/}
+        ./scripts/re-sign-blp.sh "$1" "$3/$relative"
+      ' sh {} "${depot1_directory}/DLC/RulersOfChina" \
+        "${game_directory}/steamassets/dlc/rulersofchina" \;
+
+    find "${game_directory}/steamassets/dlc/rulersofchina" -depth -name '*[A-Z]*'|sed -n 's/\(.*\/\)\(.*\)/mv -n -T "\1\2" "\1\L\2"/p'|sh
+  fi
+
+  if [[ ! -d "${game_directory}/steamassets/dlc/rulersofengland" ]]; then
+    echo "Copying Ruler of England"
+    pushd "${depot1_directory}" >/dev/null
+    cp -r DLC/RulersOfEngland "${game_directory}/steamassets/dlc/"
+    mv "${game_directory}/steamassets/dlc/RulersOfEngland" "${game_directory}/steamassets/dlc/rulersofengland"
+    cp Base/Assets/Civ6_835404b0e4d208ca.xml "${game_directory}/steamassets/base/assets/civ6_835404b0e4d208ca.xml"
+    cp Base/Assets/Text/en_US/RulersOfEngland_PackageText.xml "${game_directory}/steamassets/base/assets/text/en_us/rulersofengland_packagetext.xml"
+    popd > /dev/null
+
+    find "${depot1_directory}/DLC/RulersOfEngland" -iname '*.blp' \
+      -exec sh -c '
+        relative=${1#"$2"/}
+        ./scripts/re-sign-blp.sh "$1" "$3/$relative"
+      ' sh {} "${depot1_directory}/DLC/RulersOfEngland" \
+        "${game_directory}/steamassets/dlc/rulersofengland" \;
+
+    find "${game_directory}/steamassets/dlc/rulersofengland" -depth -name '*[A-Z]*'|sed -n 's/\(.*\/\)\(.*\)/mv -n -T "\1\2" "\1\L\2"/p'|sh
   fi
 
   if [[ ! -d "${game_directory}/steamassets/dlc/rulersofthesahara" ]]; then
@@ -55,9 +131,16 @@ enable_leader_pass_dlc () {
     find "${game_directory}/steamassets/dlc/rulersofthesahara" -depth -name '*[A-Z]*'|sed -n 's/\(.*\/\)\(.*\)/mv -n -T "\1\2" "\1\L\2"/p'|sh
   fi
 
-  # TODO: add other DLC
-
   # TODO: add Julius Caesar
+  # if [[ ! -d "${game_directory}/steamassets/dlc/juliuscaesar" ]]; then
+  #   echo "Copying Julius Caesar"
+  #   pushd "${depot1_directory}" >/dev/null
+  #   cp -r DLC/JuliusCaesar "${game_directory}/steamassets/dlc/"
+  #   mv "${game_directory}/steamassets/dlc/JuliusCaesar" "${game_directory}/steamassets/dlc/juliuscaesar"
+  #   find "${game_directory}/steamassets/dlc/juliuscaesar" -depth -name '*[A-Z]*'|sed -n 's/\(.*\/\)\(.*\)/mv -n -T "\1\2" "\1\L\2"/p'|sh
+  #   cp Base/Assets/Text/en_US/JuliusCaesar_PackageText.xml "${game_directory}/steamassets/base/assets/text/en_us/juliuscaesar_packagetext.xml"
+  #   popd > /dev/null
+  # fi
 }
 
 enable_leader_pass_dlc

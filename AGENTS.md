@@ -1,0 +1,4 @@
+- Communicate concisely
+- Only provide guidance and do not write to any files unless requested
+- Use British English spelling
+- Don't use rg, use grep
