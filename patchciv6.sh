@@ -42,6 +42,11 @@ enable_leader_pass_dlc () {
         "${game_directory}/steamassets/dlc/greatbuilders" \;
 
     find "${game_directory}/steamassets/dlc/greatbuilders" -depth -name '*[A-Z]*'|sed -n 's/\(.*\/\)\(.*\)/mv -n -T "\1\2" "\1\L\2"/p'|sh
+
+    # Fixes these errors in Modding.log when using ModInUse in Criteria:
+    #   [945607.272] ERROR: Unhandled criterion.
+    #   [945607.272] ERROR: Error checking criteria, malformed?
+    sed -i 's/ModInUse/ModIsEnabled/' "${game_directory}/steamassets/dlc/greatbuilders/greatbuilders.modinfo"
   fi
 
   if [[ ! -d "${game_directory}/steamassets/dlc/greatnegotiators" ]]; then
@@ -80,6 +85,8 @@ enable_leader_pass_dlc () {
     sed -i 's/<RuleSetInUse>.*<\/RuleSetInUse>/<RuleSetInUse>RULESET_EXPANSION_2<\/RuleSetInUse>/' "${game_directory}/steamassets/dlc/greatwarlords/greatwarlords.modinfo"
     # Prevent Tokugawa from being selectable in the Create Game screen
     sed -i '/LOC_CIVILIZATION_JAPAN_NAME/ { /Expansion2_Players/!d; }' "${game_directory}/steamassets/dlc/greatwarlords/data/greatwarlords_configdata.xml"
+
+    sed -i 's/ModInUse/ModIsEnabled/' "${game_directory}/steamassets/dlc/greatwarlords/greatwarlords.modinfo"
   fi
 
   if [[ ! -d "${game_directory}/steamassets/dlc/rulersofchina" ]]; then
