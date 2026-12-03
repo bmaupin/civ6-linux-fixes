@@ -72,6 +72,14 @@ enable_leader_pass_dlc () {
         "${game_directory}/steamassets/dlc/greatwarlords" \;
 
     find "${game_directory}/steamassets/dlc/greatwarlords" -depth -name '*[A-Z]*'|sed -n 's/\(.*\/\)\(.*\)/mv -n -T "\1\2" "\1\L\2"/p'|sh
+
+    # Tokugawa has an effect only available in Gathering Storm. In Windows they added this
+    # to the base game core library but not in Linux.
+    #
+    # Prevent database files from being loaded that refer to the effect
+    sed -i 's/<RuleSetInUse>.*<\/RuleSetInUse>/<RuleSetInUse>RULESET_EXPANSION_2<\/RuleSetInUse>/' "${game_directory}/steamassets/dlc/greatwarlords/greatwarlords.modinfo"
+    # Prevent Tokugawa from being selectable in the Create Game screen
+    sed -i '/LOC_CIVILIZATION_JAPAN_NAME/ { /Expansion2_Players/!d; }' "${game_directory}/steamassets/dlc/greatwarlords/data/greatwarlords_configdata.xml"
   fi
 
   if [[ ! -d "${game_directory}/steamassets/dlc/rulersofchina" ]]; then
@@ -94,7 +102,7 @@ enable_leader_pass_dlc () {
   fi
 
   if [[ ! -d "${game_directory}/steamassets/dlc/rulersofengland" ]]; then
-    echo "Copying Ruler of England"
+    echo "Copying Rulers of England"
     pushd "${depot1_directory}" >/dev/null
     cp -r DLC/RulersOfEngland "${game_directory}/steamassets/dlc/"
     mv "${game_directory}/steamassets/dlc/RulersOfEngland" "${game_directory}/steamassets/dlc/rulersofengland"
