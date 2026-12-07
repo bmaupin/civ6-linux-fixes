@@ -16,8 +16,15 @@ lua_patch () {
   virtual_addresses=$(objdump --demangle --disassemble "${bin_path}" | grep -A20 -B5 'LuaSystem::LuaScriptSystem::LuaScriptSystem' | grep 'movabs $0xffffffff00000000' | awk '{print $1}' | cut -d : -f 1)
 
   if [[ -z "$virtual_addresses" ]]; then
+    if objdump --demangle --disassemble "${bin_path}" | grep -A20 -B5 'LuaSystem::LuaScriptSystem::LuaScriptSystem' | grep -q 'movabs $0xffffffff00000001'; then
+      echo "Lua patch already applied"
+      return
+    else
       echo "Unable to find addresses to patch; has the file already been patched?"
       exit 1
+    fi
+  else
+    echo "Applying Lua patch"
   fi
 
   # Get the file offset corresponding to the virtual address of the search string
@@ -62,7 +69,9 @@ enable_leader_pass_dlc () {
     return
   fi
 
-  if [[ ! -d "${game_directory}/steamassets/dlc/greatbuilders" ]]; then
+  if [[ -d "${game_directory}/steamassets/dlc/greatbuilders" ]]; then
+    echo "Great Builders already enabled"
+  else
     echo "Enabling Great Builders"
     pushd "${depot1_directory}" >/dev/null
     cp -r DLC/GreatBuilders "${game_directory}/steamassets/dlc/"
@@ -86,7 +95,9 @@ enable_leader_pass_dlc () {
     sed -i 's/ModInUse/ModIsEnabled/' "${game_directory}/steamassets/dlc/greatbuilders/greatbuilders.modinfo"
   fi
 
-  if [[ ! -d "${game_directory}/steamassets/dlc/greatnegotiators" ]]; then
+  if [[ -d "${game_directory}/steamassets/dlc/greatnegotiators" ]]; then
+    echo "Great Negotiators already enabled"
+  else
     echo "Enabling Great Negotiators"
     pushd "${depot1_directory}" >/dev/null
     cp -r DLC/GreatNegotiators "${game_directory}/steamassets/dlc/"
@@ -97,7 +108,9 @@ enable_leader_pass_dlc () {
     popd > /dev/null
   fi
 
-  if [[ ! -d "${game_directory}/steamassets/dlc/greatwarlords" ]]; then
+  if [[ -d "${game_directory}/steamassets/dlc/greatwarlords" ]]; then
+    echo "Great Commanders already enabled"
+  else
     echo "Enabling Great Commanders"
     pushd "${depot1_directory}" >/dev/null
     cp -r DLC/GreatWarlords "${game_directory}/steamassets/dlc/"
@@ -130,7 +143,9 @@ enable_leader_pass_dlc () {
     sed -i 's/ModInUse/ModIsEnabled/' "${game_directory}/steamassets/dlc/greatwarlords/greatwarlords.modinfo"
   fi
 
-  if [[ ! -d "${game_directory}/steamassets/dlc/rulersofchina" ]]; then
+  if [[ -d "${game_directory}/steamassets/dlc/rulersofchina" ]]; then
+    echo "Rulers of China already enabled"
+  else
     echo "Enabling Rulers of China"
     pushd "${depot1_directory}" >/dev/null
     cp -r DLC/RulersOfChina "${game_directory}/steamassets/dlc/"
@@ -149,7 +164,9 @@ enable_leader_pass_dlc () {
     find "${game_directory}/steamassets/dlc/rulersofchina" -depth -name '*[A-Z]*'|sed -n 's/\(.*\/\)\(.*\)/mv -n -T "\1\2" "\1\L\2"/p'|sh
   fi
 
-  if [[ ! -d "${game_directory}/steamassets/dlc/rulersofengland" ]]; then
+  if [[ -d "${game_directory}/steamassets/dlc/rulersofengland" ]]; then
+    echo "Rulers of England already enabled"
+  else
     echo "Enabling Rulers of England"
     pushd "${depot1_directory}" >/dev/null
     cp -r DLC/RulersOfEngland "${game_directory}/steamassets/dlc/"
@@ -168,7 +185,9 @@ enable_leader_pass_dlc () {
     find "${game_directory}/steamassets/dlc/rulersofengland" -depth -name '*[A-Z]*'|sed -n 's/\(.*\/\)\(.*\)/mv -n -T "\1\2" "\1\L\2"/p'|sh
   fi
 
-  if [[ ! -d "${game_directory}/steamassets/dlc/rulersofthesahara" ]]; then
+  if [[ -d "${game_directory}/steamassets/dlc/rulersofthesahara" ]]; then
+    echo "Rulers of the Sahara already enabled"
+  else
     echo "Enabling Rulers of the Sahara"
     pushd "${depot1_directory}" >/dev/null
     cp -r DLC/RulersOfTheSahara "${game_directory}/steamassets/dlc/"
@@ -202,7 +221,9 @@ enable_julius_caesar () {
     return
   fi
 
-  if [[ ! -d "${game_directory}/steamassets/dlc/juliuscaesar" ]]; then
+  if [[ -d "${game_directory}/steamassets/dlc/juliuscaesar" ]]; then
+    echo "Julius Caesar already enabled"
+  else
     echo "Enabling Julius Caesar"
 
     pushd "${depot1_directory}" >/dev/null
