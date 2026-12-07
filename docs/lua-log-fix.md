@@ -20,11 +20,11 @@ However, on Linux and Mac, it seems that starting around 2020-08-27, the Lua.log
 
 #### Linux
 
-Run [lua-log-patcher.sh](../scripts/lua-log-patcher.sh), e.g.
+Run [patchciv6.sh](../patchciv6.sh)
 
 ```
-cd ../scripts
-./lua-log-patcher.sh ~/.steam/steam/steamapps/common/Sid\ Meier\'s\ Civilization\ VI/Civ6
+cd ../
+./patchciv6.sh
 ```
 
 #### macOS
