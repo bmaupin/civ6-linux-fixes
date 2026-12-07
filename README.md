@@ -7,12 +7,14 @@ Work in progress
 - Enables [Leader Pass DLC](https://civilization.fandom.com/wiki/Civilization_VI:_Leader_Pass) in Linux (you must own it)
   - Since this wasn't designed for Linux, there are some limitations:
     - Tokugawa and Nader Shah are only available with Gathering Storm ruleset
+- Enables Julius Caesar DLC in Linux
+  - The effect that gives full XP from barbarians has been removed as it was never added to the Linux game core
 
 ## Usage
 
 #### (Optional) Prerequisites
 
-If you own [Leader Pass DLC](https://civilization.fandom.com/wiki/Civilization_VI:_Leader_Pass) and wish to enable it on Linux:
+If you own [Leader Pass DLC](https://civilization.fandom.com/wiki/Civilization_VI:_Leader_Pass) and wish to enable it on Linux (this also applies to Julius Caesar):
 
 1. Open Steam
 

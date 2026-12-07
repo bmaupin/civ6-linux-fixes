@@ -148,6 +148,9 @@ enable_leader_pass_dlc () {
         "${game_directory}/steamassets/dlc/rulersofthesahara" \;
 
     find "${game_directory}/steamassets/dlc/rulersofthesahara" -depth -name '*[A-Z]*'|sed -n 's/\(.*\/\)\(.*\)/mv -n -T "\1\2" "\1\L\2"/p'|sh
+
+    # File is misspelled in the upstream DLC
+    mv "${game_directory}/steamassets/dlc/rulersofthesahara/data/rulersothesahara_removedata.xml" "${game_directory}/steamassets/dlc/rulersofthesahara/data/rulersofthesahara_removedata.xml"
   fi
 }
 
@@ -162,7 +165,6 @@ enable_julius_caesar () {
     return
   fi
 
-  # TODO: Test
   if [[ ! -d "${game_directory}/steamassets/dlc/juliuscaesar" ]]; then
     echo "Enabling Julius Caesar"
 
