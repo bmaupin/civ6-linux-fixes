@@ -11,22 +11,22 @@ fi
 
 enable_leader_pass_dlc () {
   if [[ ! -d "${depot1_directory}" ]]; then
-    echo "Error: Civ 6 Windows content depot directory not found; did you download it?" >&2
-    exit 1
+    echo "Error: Civ 6 Windows content depot directory not found; cannot enable Leader Pass DLC" >&2
+    return
   fi
 
   if [[ ! -d "${depot2_directory}" ]]; then
-    echo "Error: Civ 6 Windows executable depot directory not found; ; did you download it?" >&2
-    exit 1
+    echo "Error: Civ 6 Windows executable depot directory not found; cannot enable Leader Pass DLC" >&2
+    return
   fi
 
   if ! md5sum -c --quiet <(printf '%s\n' "0c88070f2b1c60815437dad9055d891a  ${depot2_directory}/Base/Binaries/Win64Steam/CivilizationVI.exe"); then
-    echo "Error: Civ 6 Windows binary does not match; make sure you downloaded the correct depot" >&2
-    exit 1
+    echo "Error: Civ 6 Windows binary does not match; cannot enable Leader Pass DLC" >&2
+    return
   fi
 
   if [[ ! -d "${game_directory}/steamassets/dlc/greatbuilders" ]]; then
-    echo "Copying Great Builders"
+    echo "Enabling Great Builders"
     pushd "${depot1_directory}" >/dev/null
     cp -r DLC/GreatBuilders "${game_directory}/steamassets/dlc/"
     mv "${game_directory}/steamassets/dlc/GreatBuilders" "${game_directory}/steamassets/dlc/greatbuilders"
@@ -50,7 +50,7 @@ enable_leader_pass_dlc () {
   fi
 
   if [[ ! -d "${game_directory}/steamassets/dlc/greatnegotiators" ]]; then
-    echo "Copying Great Negotiators"
+    echo "Enabling Great Negotiators"
     pushd "${depot1_directory}" >/dev/null
     cp -r DLC/GreatNegotiators "${game_directory}/steamassets/dlc/"
     mv "${game_directory}/steamassets/dlc/GreatNegotiators" "${game_directory}/steamassets/dlc/greatnegotiators"
@@ -61,7 +61,7 @@ enable_leader_pass_dlc () {
   fi
 
   if [[ ! -d "${game_directory}/steamassets/dlc/greatwarlords" ]]; then
-    echo "Copying Great Commanders"
+    echo "Enabling Great Commanders"
     pushd "${depot1_directory}" >/dev/null
     cp -r DLC/GreatWarlords "${game_directory}/steamassets/dlc/"
     mv "${game_directory}/steamassets/dlc/GreatWarlords" "${game_directory}/steamassets/dlc/greatwarlords"
@@ -90,7 +90,7 @@ enable_leader_pass_dlc () {
   fi
 
   if [[ ! -d "${game_directory}/steamassets/dlc/rulersofchina" ]]; then
-    echo "Copying Rulers of China"
+    echo "Enabling Rulers of China"
     pushd "${depot1_directory}" >/dev/null
     cp -r DLC/RulersOfChina "${game_directory}/steamassets/dlc/"
     mv "${game_directory}/steamassets/dlc/RulersOfChina" "${game_directory}/steamassets/dlc/rulersofchina"
@@ -109,7 +109,7 @@ enable_leader_pass_dlc () {
   fi
 
   if [[ ! -d "${game_directory}/steamassets/dlc/rulersofengland" ]]; then
-    echo "Copying Rulers of England"
+    echo "Enabling Rulers of England"
     pushd "${depot1_directory}" >/dev/null
     cp -r DLC/RulersOfEngland "${game_directory}/steamassets/dlc/"
     mv "${game_directory}/steamassets/dlc/RulersOfEngland" "${game_directory}/steamassets/dlc/rulersofengland"
@@ -128,7 +128,7 @@ enable_leader_pass_dlc () {
   fi
 
   if [[ ! -d "${game_directory}/steamassets/dlc/rulersofthesahara" ]]; then
-    echo "Copying Rulers of the Sahara"
+    echo "Enabling Rulers of the Sahara"
     pushd "${depot1_directory}" >/dev/null
     cp -r DLC/RulersOfTheSahara "${game_directory}/steamassets/dlc/"
     mv "${game_directory}/steamassets/dlc/RulersOfTheSahara" "${game_directory}/steamassets/dlc/rulersofthesahara"
@@ -145,17 +145,41 @@ enable_leader_pass_dlc () {
 
     find "${game_directory}/steamassets/dlc/rulersofthesahara" -depth -name '*[A-Z]*'|sed -n 's/\(.*\/\)\(.*\)/mv -n -T "\1\2" "\1\L\2"/p'|sh
   fi
+}
 
-  # TODO: add Julius Caesar
-  # if [[ ! -d "${game_directory}/steamassets/dlc/juliuscaesar" ]]; then
-  #   echo "Copying Julius Caesar"
-  #   pushd "${depot1_directory}" >/dev/null
-  #   cp -r DLC/JuliusCaesar "${game_directory}/steamassets/dlc/"
-  #   mv "${game_directory}/steamassets/dlc/JuliusCaesar" "${game_directory}/steamassets/dlc/juliuscaesar"
-  #   find "${game_directory}/steamassets/dlc/juliuscaesar" -depth -name '*[A-Z]*'|sed -n 's/\(.*\/\)\(.*\)/mv -n -T "\1\2" "\1\L\2"/p'|sh
-  #   cp Base/Assets/Text/en_US/JuliusCaesar_PackageText.xml "${game_directory}/steamassets/base/assets/text/en_us/juliuscaesar_packagetext.xml"
-  #   popd > /dev/null
-  # fi
+enable_julius_caesar () {
+  if [[ ! -d "${depot1_directory}" ]]; then
+    echo "Error: Civ 6 Windows content depot directory not found; cannot enable Julius Caesar" >&2
+    return
+  fi
+
+  if ! yq --version | grep -q mikefarah; then
+    echo "Error: yq (https://github.com/mikefarah/yq/) not installed; cannot enable Julius Caesar" >&2
+    return
+  fi
+
+  # TODO: Test
+  if [[ ! -d "${game_directory}/steamassets/dlc/juliuscaesar" ]]; then
+    echo "Enabling Julius Caesar"
+
+    pushd "${depot1_directory}" >/dev/null
+    cp -r DLC/JuliusCaesar "${game_directory}/steamassets/dlc/"
+    mv "${game_directory}/steamassets/dlc/JuliusCaesar" "${game_directory}/steamassets/dlc/juliuscaesar"
+    find "${game_directory}/steamassets/dlc/juliuscaesar" -depth -name '*[A-Z]*'|sed -n 's/\(.*\/\)\(.*\)/mv -n -T "\1\2" "\1\L\2"/p'|sh
+    cp Base/Assets/Text/en_US/JuliusCaesar_PackageText.xml "${game_directory}/steamassets/base/assets/text/en_us/juliuscaesar_packagetext.xml"
+    popd > /dev/null
+
+    # EFFECT_ADJUST_UNIT_NO_BARB_XP_LIMIT modifier doesn't exist in the Linux game core;
+    # it seems to have only been added to Windows, so remove it
+    yq -p=xml -o=xml --xml-attribute-prefix='+@' -i '
+      (.GameInfo |= del(.DynamicModifiers))
+      | del(.GameInfo.Types[] | select((.Row | tag) == "!!map") | select(.Row["+@Type"] == "MODIFIER_PLAYER_UNITS_ADJUST_UNIT_NO_BARB_XP_LIMIT"))
+      | del(.GameInfo.Modifiers.Row[] | select(.ModifierId == "TRAIT_CAESAR_NO_XP_LIMIT"))
+      | del(.GameInfo.ModifierArguments.Row[] | select(.ModifierId == "TRAIT_CAESAR_NO_XP_LIMIT"))
+      | del(.GameInfo.TraitModifiers.Row[] | select(."+@ModifierId" == "TRAIT_CAESAR_NO_XP_LIMIT"))
+    ' "${game_directory}/steamassets/dlc/juliuscaesar/data/juliuscaesar_leaders.xml"
+  fi
 }
 
 enable_leader_pass_dlc
+enable_julius_caesar
