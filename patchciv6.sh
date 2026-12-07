@@ -85,6 +85,10 @@ enable_leader_pass_dlc () {
     sed -i 's/<RuleSetInUse>.*<\/RuleSetInUse>/<RuleSetInUse>RULESET_EXPANSION_2<\/RuleSetInUse>/' "${game_directory}/steamassets/dlc/greatwarlords/greatwarlords.modinfo"
     # Prevent Tokugawa from being selectable in the Create Game screen
     sed -i '/LOC_CIVILIZATION_JAPAN_NAME/ { /Expansion2_Players/!d; }' "${game_directory}/steamassets/dlc/greatwarlords/data/greatwarlords_configdata.xml"
+    # Nader Shah also needs to be pervented from being selectable, otherwise the
+    # "GreatWarlords" criteria in the modinfo file may be met, which will try to pull in
+    # the effect mentioned above
+    sed -i '/LOC_CIVILIZATION_PERSIA_NAME/ { /Expansion2_Players/!d; }' "${game_directory}/steamassets/dlc/greatwarlords/data/greatwarlords_configdata_nadershah.xml"
 
     sed -i 's/ModInUse/ModIsEnabled/' "${game_directory}/steamassets/dlc/greatwarlords/greatwarlords.modinfo"
   fi
